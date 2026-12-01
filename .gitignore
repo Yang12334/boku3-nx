@@ -1,0 +1,41 @@
+# Build & temp directories
+build_nx/
+tmp/
+scratch/
+
+# Compiled binaries & logs
+*.nro
+*.elf
+*.nacp
+*.log
+*.bak
+
+# Copyrighted PS3 game ISO, encrypted/decrypted binaries & assets
+*.iso
+*.BIN
+*.bin
+*.ELF
+*.elf
+*.SFO
+*.SFO.*
+*.AT3
+*.DAT
+*.PNG
+*.png
+*.jpg
+*.JPG
+
+# Extracted runtime & save data
+deploy/switch/boku3-nx/USRDIR/
+deploy/switch/boku3-nx/gamedata/
+deploy/switch/boku3-nx/shader_fail/
+deploy/switch/boku3-nx/*
+!deploy/switch/boku3-nx/shader_cache/
+
+work/*.BIN*
+work/*.ELF*
+work/PARAM.SFO
+work/ICON0.PNG
+work/icon.jpg*
+work/loader_out/
+work/spu_out/

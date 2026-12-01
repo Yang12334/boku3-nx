@@ -1,0 +1,1168 @@
+[
+ {
+  "lib": "cellGcmSys",
+  "nid": "0x055BD74D",
+  "stub": "0x005CF328",
+  "name": "cellGcmGetTiledPitchSize"
+ },
+ {
+  "lib": "cellGcmSys",
+  "nid": "0x0A862772",
+  "stub": "0x005CF348",
+  "name": "cellGcmSetQueueHandler"
+ },
+ {
+  "lib": "cellGcmSys",
+  "nid": "0x21AC3697",
+  "stub": "0x005CF368",
+  "name": "cellGcmAddressToOffset"
+ },
+ {
+  "lib": "cellGcmSys",
+  "nid": "0x4AE8D215",
+  "stub": "0x005CF388",
+  "name": "cellGcmSetFlipMode"
+ },
+ {
+  "lib": "cellGcmSys",
+  "nid": "0x51C9D62B",
+  "stub": "0x005CF3A8",
+  "name": "cellGcmSetDebugOutputLevel"
+ },
+ {
+  "lib": "cellGcmSys",
+  "nid": "0x5A41C10F",
+  "stub": "0x005CF3C8",
+  "name": "cellGcmGetTimeStamp"
+ },
+ {
+  "lib": "cellGcmSys",
+  "nid": "0x983FB9AA",
+  "stub": "0x005CF3E8",
+  "name": "cellGcmSetWaitFlip"
+ },
+ {
+  "lib": "cellGcmSys",
+  "nid": "0x99D397AC",
+  "stub": "0x005CF408",
+  "name": "cellGcmGetReport"
+ },
+ {
+  "lib": "cellGcmSys",
+  "nid": "0xA41EF7E8",
+  "stub": "0x005CF428",
+  "name": "cellGcmSetFlipHandler"
+ },
+ {
+  "lib": "cellGcmSys",
+  "nid": "0xA53D12AE",
+  "stub": "0x005CF448",
+  "name": "cellGcmSetDisplayBuffer"
+ },
+ {
+  "lib": "cellGcmSys",
+  "nid": "0xA547ADDE",
+  "stub": "0x005CF468",
+  "name": "cellGcmGetControlRegister"
+ },
+ {
+  "lib": "cellGcmSys",
+  "nid": "0xA91B0402",
+  "stub": "0x005CF488",
+  "name": "cellGcmSetVBlankHandler"
+ },
+ {
+  "lib": "cellGcmSys",
+  "nid": "0xBD6D60D9",
+  "stub": "0x005CF4A8",
+  "name": "cellGcmSetInvalidateTile"
+ },
+ {
+  "lib": "cellGcmSys",
+  "nid": "0xD01B570D",
+  "stub": "0x005CF4C8",
+  "name": "cellGcmSetGraphicsHandler"
+ },
+ {
+  "lib": "cellGcmSys",
+  "nid": "0xD0B1D189",
+  "stub": "0x005CF4E8",
+  "name": "cellGcmSetTile"
+ },
+ {
+  "lib": "cellGcmSys",
+  "nid": "0xD34A420D",
+  "stub": "0x005CF508",
+  "name": "cellGcmSetZcull"
+ },
+ {
+  "lib": "cellGcmSys",
+  "nid": "0xDC09357E",
+  "stub": "0x005CF528",
+  "name": "cellGcmSetFlip"
+ },
+ {
+  "lib": "cellGcmSys",
+  "nid": "0xE315A0B2",
+  "stub": "0x005CF548",
+  "name": "cellGcmGetConfiguration"
+ },
+ {
+  "lib": "cellGcmSys",
+  "nid": "0xF80196C1",
+  "stub": "0x005CF568",
+  "name": "cellGcmGetLabelAddress"
+ },
+ {
+  "lib": "cellGcmSys",
+  "nid": "0x15BAE46B",
+  "stub": "0x005D0908",
+  "name": "_cellGcmInitBody"
+ },
+ {
+  "lib": "cellGcmSys",
+  "nid": "0x3A33C1FD",
+  "stub": "0x005D0928",
+  "name": "_cellGcmFunc15"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0x02FF3C1B",
+  "stub": "0x005CF588",
+  "name": "cellSysutilUnregisterCallback"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0x0BAE8772",
+  "stub": "0x005CF5A8",
+  "name": "cellVideoOutConfigure"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0x189A74DA",
+  "stub": "0x005CF5C8",
+  "name": "cellSysutilCheckCallback"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0x1DFBFDD6",
+  "stub": "0x005CF5E8",
+  "name": "cellSaveDataListLoad2"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0x1E7BFF94",
+  "stub": "0x005CF608",
+  "name": "cellSysCacheMount"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0x1E930EEF",
+  "stub": "0x005CF628",
+  "name": "cellVideoOutGetDeviceInfo"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0x21425307",
+  "stub": "0x005CF648",
+  "name": "cellSaveDataListAutoLoad"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0x2A8EADA2",
+  "stub": "0x005CF668",
+  "name": "cellSaveDataFixedLoad2"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0x2AAE9EF5",
+  "stub": "0x005CF688",
+  "name": "cellSaveDataFixedSave2"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0x2DE0D663",
+  "stub": "0x005CF6A8",
+  "name": "cellSaveDataListSave2"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0x3E22CB4B",
+  "stub": "0x005CF6C8",
+  "name": "cellMsgDialogOpenErrorCode"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0x40E895D3",
+  "stub": "0x005CF6E8",
+  "name": "cellSysutilGetSystemParamInt"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0x4692AB35",
+  "stub": "0x005CF708",
+  "name": "cellAudioOutConfigure"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0x4DD03A4E",
+  "stub": "0x005CF728",
+  "name": "cellSaveDataListAutoSave"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0x62B0F803",
+  "stub": "0x005CF748",
+  "name": "cellMsgDialogAbort"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0x75BBB672",
+  "stub": "0x005CF768",
+  "name": "cellVideoOutGetNumberOfDevice"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0x7603D3DB",
+  "stub": "0x005CF788",
+  "name": "cellMsgDialogOpen2"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0x7663E368",
+  "stub": "0x005CF7A8",
+  "name": "cellAudioOutGetDeviceInfo"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0x7BC2C8A8",
+  "stub": "0x005CF7C8",
+  "name": "cellMsgDialogProgressBarReset"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0x887572D5",
+  "stub": "0x005CF7E8",
+  "name": "cellVideoOutGetState"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0x8B7ED64B",
+  "stub": "0x005CF808",
+  "name": "cellSaveDataAutoSave2"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0x94862702",
+  "stub": "0x005CF828",
+  "name": "cellMsgDialogProgressBarInc"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0x9D6AF72A",
+  "stub": "0x005CF848",
+  "name": "cellMsgDialogProgressBarSetMsg"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0x9D98AFA0",
+  "stub": "0x005CF868",
+  "name": "cellSysutilRegisterCallback"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0xA322DB75",
+  "stub": "0x005CF888",
+  "name": "cellVideoOutGetResolutionAvailability"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0xC01B4E7C",
+  "stub": "0x005CF8A8",
+  "name": "cellAudioOutGetSoundAvailability"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0xC9645C41",
+  "stub": "0x005CF8C8",
+  "name": "cellGameDataCheckCreate2"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0xC96E89E9",
+  "stub": "0x005CF8E8",
+  "name": "cellAudioOutSetCopyControl"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0xDFDD302E",
+  "stub": "0x005CF908",
+  "name": "cellDiscGameRegisterDiscChangeCallback"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0xE558748D",
+  "stub": "0x005CF928",
+  "name": "cellVideoOutGetResolution"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0xEDADD797",
+  "stub": "0x005CF948",
+  "name": "cellSaveDataDelete2"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0xEDC34E1A",
+  "stub": "0x005CF968",
+  "name": "cellDiscGameUnregisterDiscChangeCallback"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0xF81ECA25",
+  "stub": "0x005CF988",
+  "name": "cellMsgDialogOpen"
+ },
+ {
+  "lib": "cellSysutil",
+  "nid": "0xFBD5C856",
+  "stub": "0x005CF9A8",
+  "name": "cellSaveDataAutoLoad2"
+ },
+ {
+  "lib": "sys_io",
+  "nid": "0x0E2DFAAD",
+  "stub": "0x005CF9C8",
+  "name": "cellPadInfoPressMode"
+ },
+ {
+  "lib": "sys_io",
+  "nid": "0x1CF98800",
+  "stub": "0x005CF9E8",
+  "name": "cellPadInit"
+ },
+ {
+  "lib": "sys_io",
+  "nid": "0x3138E632",
+  "stub": "0x005CFA08",
+  "name": "cellMouseGetData"
+ },
+ {
+  "lib": "sys_io",
+  "nid": "0x3AAAD464",
+  "stub": "0x005CFA28",
+  "name": "cellPadGetInfo"
+ },
+ {
+  "lib": "sys_io",
+  "nid": "0x4D9B75D5",
+  "stub": "0x005CFA48",
+  "name": "cellPadEnd"
+ },
+ {
+  "lib": "sys_io",
+  "nid": "0x5BAF30FB",
+  "stub": "0x005CFA68",
+  "name": "cellMouseGetInfo"
+ },
+ {
+  "lib": "sys_io",
+  "nid": "0x78200559",
+  "stub": "0x005CFA88",
+  "name": "cellPadInfoSensorMode"
+ },
+ {
+  "lib": "sys_io",
+  "nid": "0x8B72CDA1",
+  "stub": "0x005CFAA8",
+  "name": "cellPadGetData"
+ },
+ {
+  "lib": "sys_io",
+  "nid": "0xBE5BE3BA",
+  "stub": "0x005CFAC8",
+  "name": "cellPadSetSensorMode"
+ },
+ {
+  "lib": "sys_io",
+  "nid": "0xC9030138",
+  "stub": "0x005CFAE8",
+  "name": "cellMouseInit"
+ },
+ {
+  "lib": "sys_io",
+  "nid": "0xE10183CE",
+  "stub": "0x005CFB08",
+  "name": "cellMouseEnd"
+ },
+ {
+  "lib": "sys_io",
+  "nid": "0xF83F8182",
+  "stub": "0x005CFB28",
+  "name": "cellPadSetPressMode"
+ },
+ {
+  "lib": "sys_fs",
+  "nid": "0x2796FDF3",
+  "stub": "0x005CFB48",
+  "name": "cellFsRmdir"
+ },
+ {
+  "lib": "sys_fs",
+  "nid": "0x2CB51F0D",
+  "stub": "0x005CFB68",
+  "name": "cellFsClose"
+ },
+ {
+  "lib": "sys_fs",
+  "nid": "0x3F61245C",
+  "stub": "0x005CFB88",
+  "name": "cellFsOpendir"
+ },
+ {
+  "lib": "sys_fs",
+  "nid": "0x4D5FF8E2",
+  "stub": "0x005CFBA8",
+  "name": "cellFsRead"
+ },
+ {
+  "lib": "sys_fs",
+  "nid": "0x5C74903D",
+  "stub": "0x005CFBC8",
+  "name": "cellFsReaddir"
+ },
+ {
+  "lib": "sys_fs",
+  "nid": "0x718BF5F8",
+  "stub": "0x005CFBE8",
+  "name": "cellFsOpen"
+ },
+ {
+  "lib": "sys_fs",
+  "nid": "0x7DE6DCED",
+  "stub": "0x005CFC08",
+  "name": "cellFsStat"
+ },
+ {
+  "lib": "sys_fs",
+  "nid": "0x7F4677A8",
+  "stub": "0x005CFC28",
+  "name": "cellFsUnlink"
+ },
+ {
+  "lib": "sys_fs",
+  "nid": "0xA397D042",
+  "stub": "0x005CFC48",
+  "name": "cellFsLseek"
+ },
+ {
+  "lib": "sys_fs",
+  "nid": "0xBA901FE6",
+  "stub": "0x005CFC68",
+  "name": "cellFsMkdir"
+ },
+ {
+  "lib": "sys_fs",
+  "nid": "0xECDCF2AB",
+  "stub": "0x005CFC88",
+  "name": "cellFsWrite"
+ },
+ {
+  "lib": "sys_fs",
+  "nid": "0xF12EECC8",
+  "stub": "0x005CFCA8",
+  "name": "cellFsRename"
+ },
+ {
+  "lib": "sys_fs",
+  "nid": "0xFF42DCC3",
+  "stub": "0x005CFCC8",
+  "name": "cellFsClosedir"
+ },
+ {
+  "lib": "sys_net",
+  "nid": "0x139A9E9B",
+  "stub": "0x005CFCE8",
+  "name": "sys_net_initialize_network_ex"
+ },
+ {
+  "lib": "sys_net",
+  "nid": "0x28E208BB",
+  "stub": "0x005CFD08",
+  "name": "listen"
+ },
+ {
+  "lib": "sys_net",
+  "nid": "0x3F09E20A",
+  "stub": "0x005CFD28"
+ },
+ {
+  "lib": "sys_net",
+  "nid": "0x64F66D35",
+  "stub": "0x005CFD48",
+  "name": "connect"
+ },
+ {
+  "lib": "sys_net",
+  "nid": "0x6DB6E8CD",
+  "stub": "0x005CFD68",
+  "name": "socketclose"
+ },
+ {
+  "lib": "sys_net",
+  "nid": "0x88F03575",
+  "stub": "0x005CFD88",
+  "name": "setsockopt"
+ },
+ {
+  "lib": "sys_net",
+  "nid": "0x9C056962",
+  "stub": "0x005CFDA8",
+  "name": "socket"
+ },
+ {
+  "lib": "sys_net",
+  "nid": "0xB0A59804",
+  "stub": "0x005CFDC8",
+  "name": "bind"
+ },
+ {
+  "lib": "sys_net",
+  "nid": "0xB48636C4",
+  "stub": "0x005CFDE8",
+  "name": "sys_net_show_ifconfig"
+ },
+ {
+  "lib": "sys_net",
+  "nid": "0xB68D5625",
+  "stub": "0x005CFE08",
+  "name": "sys_net_finalize_network"
+ },
+ {
+  "lib": "sys_net",
+  "nid": "0xC94F6939",
+  "stub": "0x005CFE28",
+  "name": "accept"
+ },
+ {
+  "lib": "sys_net",
+  "nid": "0xDABBC2C0",
+  "stub": "0x005CFE48",
+  "name": "inet_addr"
+ },
+ {
+  "lib": "sys_net",
+  "nid": "0xDC751B40",
+  "stub": "0x005CFE68",
+  "name": "send"
+ },
+ {
+  "lib": "sys_net",
+  "nid": "0xFBA04F37",
+  "stub": "0x005CFE88",
+  "name": "recv"
+ },
+ {
+  "lib": "cellNetCtl",
+  "nid": "0x105EE2CB",
+  "stub": "0x005CFEA8",
+  "name": "cellNetCtlTerm"
+ },
+ {
+  "lib": "cellNetCtl",
+  "nid": "0x8B3EBA69",
+  "stub": "0x005CFEC8",
+  "name": "cellNetCtlGetState"
+ },
+ {
+  "lib": "cellNetCtl",
+  "nid": "0xBD5A59FC",
+  "stub": "0x005CFEE8",
+  "name": "cellNetCtlInit"
+ },
+ {
+  "lib": "cellSync",
+  "nid": "0x1BB675C2",
+  "stub": "0x005CFF08",
+  "name": "cellSyncMutexLock"
+ },
+ {
+  "lib": "cellSync",
+  "nid": "0x91F2B7B0",
+  "stub": "0x005CFF28",
+  "name": "cellSyncMutexUnlock"
+ },
+ {
+  "lib": "cellSync",
+  "nid": "0xA9072DEE",
+  "stub": "0x005CFF48",
+  "name": "cellSyncMutexInitialize"
+ },
+ {
+  "lib": "cellSync",
+  "nid": "0xD06918C4",
+  "stub": "0x005CFF68",
+  "name": "cellSyncMutexTryLock"
+ },
+ {
+  "lib": "cellAudio",
+  "nid": "0x0B168F92",
+  "stub": "0x005CFF88",
+  "name": "cellAudioInit"
+ },
+ {
+  "lib": "cellAudio",
+  "nid": "0x377E0CD9",
+  "stub": "0x005CFFA8",
+  "name": "cellAudioSetNotifyEventQueue"
+ },
+ {
+  "lib": "cellAudio",
+  "nid": "0x4129FE2D",
+  "stub": "0x005CFFC8",
+  "name": "cellAudioPortClose"
+ },
+ {
+  "lib": "cellAudio",
+  "nid": "0x5B1E2C73",
+  "stub": "0x005CFFE8",
+  "name": "cellAudioPortStop"
+ },
+ {
+  "lib": "cellAudio",
+  "nid": "0x74A66AF0",
+  "stub": "0x005D0008",
+  "name": "cellAudioGetPortConfig"
+ },
+ {
+  "lib": "cellAudio",
+  "nid": "0x89BE28F2",
+  "stub": "0x005D0028",
+  "name": "cellAudioPortStart"
+ },
+ {
+  "lib": "cellAudio",
+  "nid": "0xCA5AC370",
+  "stub": "0x005D0048",
+  "name": "cellAudioQuit"
+ },
+ {
+  "lib": "cellAudio",
+  "nid": "0xCD7BC431",
+  "stub": "0x005D0068",
+  "name": "cellAudioPortOpen"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0x17001000",
+  "stub": "0x005D0088"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0x303C19CD",
+  "stub": "0x005D00A8",
+  "name": "cellSpursCreateJobChainWithAttribute"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0x3548F483",
+  "stub": "0x005D00C8",
+  "name": "_cellSpursJobChainAttributeInitialize"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0x373523D4",
+  "stub": "0x005D00E8",
+  "name": "cellSpursEventFlagWait"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0x4AC7BAE4",
+  "stub": "0x005D0108",
+  "name": "cellSpursEventFlagClear"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0x4E66D483",
+  "stub": "0x005D0128",
+  "name": "cellSpursDetachLv2EventQueue"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0x52CC6C82",
+  "stub": "0x005D0148",
+  "name": "cellSpursCreateTaskset"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0x569674E3",
+  "stub": "0x005D0168",
+  "name": "cellSpursTraceInitialize"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0x5EF96465",
+  "stub": "0x005D0188",
+  "name": "_cellSpursEventFlagInitialize"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0x60EB2DEC",
+  "stub": "0x005D01A8",
+  "name": "cellSpursCreateJobChain"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0x68AAEBA9",
+  "stub": "0x005D01C8",
+  "name": "cellSpursJobGuardInitialize"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0x738E40E6",
+  "stub": "0x005D01E8",
+  "name": "cellSpursShutdownJobChain"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0x7B9CBB74",
+  "stub": "0x005D0208",
+  "name": "cellSpursTraceFinalize"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0x87630976",
+  "stub": "0x005D0228",
+  "name": "cellSpursEventFlagAttachLv2EventQueue"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0xA7C066DE",
+  "stub": "0x005D0248",
+  "name": "cellSpursJoinJobChain"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0xACFC8DBC",
+  "stub": "0x005D0268",
+  "name": "cellSpursInitialize"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0xB9BC6207",
+  "stub": "0x005D0288",
+  "name": "cellSpursAttachLv2EventQueue"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0xBEB600AC",
+  "stub": "0x005D02A8",
+  "name": "cellSpursCreateTask"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0xBFEA60FA",
+  "stub": "0x005D02C8",
+  "name": "cellSpursKickJobChain"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0xCA4C4600",
+  "stub": "0x005D02E8",
+  "name": "cellSpursFinalize"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0xCE853FBF",
+  "stub": "0x005D0308",
+  "name": "cellSpursTraceStart"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0xD5D0B256",
+  "stub": "0x005D0328",
+  "name": "cellSpursJobGuardNotify"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0xDDC81B5A",
+  "stub": "0x005D0348",
+  "name": "cellSpursTraceStop"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0xF31731BB",
+  "stub": "0x005D0368",
+  "name": "cellSpursRunJobChain"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0xF5507729",
+  "stub": "0x005D0388",
+  "name": "cellSpursEventFlagSet"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0x9F72ADD3",
+  "stub": "0x005D0948",
+  "name": "cellSpursJoinTaskset"
+ },
+ {
+  "lib": "cellSpurs",
+  "nid": "0xA789E631",
+  "stub": "0x005D0968",
+  "name": "cellSpursShutdownTaskset"
+ },
+ {
+  "lib": "cellRtc",
+  "nid": "0x1324948A",
+  "stub": "0x005D03A8"
+ },
+ {
+  "lib": "cellRtc",
+  "nid": "0x2CCE9CF5",
+  "stub": "0x005D03C8",
+  "name": "cellRtcGetCurrentClockLocalTime"
+ },
+ {
+  "lib": "cellRtc",
+  "nid": "0x32C941CF",
+  "stub": "0x005D03E8",
+  "name": "cellRtcGetCurrentClock"
+ },
+ {
+  "lib": "cellRtc",
+  "nid": "0x5491B9D5",
+  "stub": "0x005D0408",
+  "name": "cellRtcFormatRfc2822"
+ },
+ {
+  "lib": "cellRtc",
+  "nid": "0x9DAFC0D9",
+  "stub": "0x005D0428",
+  "name": "cellRtcGetCurrentTick"
+ },
+ {
+  "lib": "cellRtc",
+  "nid": "0xA07C3D2F",
+  "stub": "0x005D0448"
+ },
+ {
+  "lib": "cellRtc",
+  "nid": "0xD9C0B463",
+  "stub": "0x005D0468",
+  "name": "cellRtcFormatRfc3339"
+ },
+ {
+  "lib": "cellSysmodule",
+  "nid": "0x112A5EE9",
+  "stub": "0x005D0488",
+  "name": "cellSysmoduleUnloadModule"
+ },
+ {
+  "lib": "cellSysmodule",
+  "nid": "0x32267A31",
+  "stub": "0x005D04A8",
+  "name": "cellSysmoduleLoadModule"
+ },
+ {
+  "lib": "cellSysmodule",
+  "nid": "0x63FF6FF9",
+  "stub": "0x005D04C8",
+  "name": "cellSysmoduleInitialize"
+ },
+ {
+  "lib": "cellSysmodule",
+  "nid": "0x96C07ADF",
+  "stub": "0x005D04E8",
+  "name": "cellSysmoduleFinalize"
+ },
+ {
+  "lib": "libvdec",
+  "nid": "0x16698E83",
+  "stub": "0x005D0508",
+  "name": "cellVdecClose"
+ },
+ {
+  "lib": "libvdec",
+  "nid": "0x17C702B9",
+  "stub": "0x005D0528",
+  "name": "cellVdecGetPicItem"
+ },
+ {
+  "lib": "libvdec",
+  "nid": "0x2BF4DDD2",
+  "stub": "0x005D0548",
+  "name": "cellVdecDecodeAu"
+ },
+ {
+  "lib": "libvdec",
+  "nid": "0x807C861A",
+  "stub": "0x005D0568",
+  "name": "cellVdecGetPicture"
+ },
+ {
+  "lib": "libvdec",
+  "nid": "0xB6BBCD5D",
+  "stub": "0x005D0588",
+  "name": "cellVdecOpen"
+ },
+ {
+  "lib": "libvdec",
+  "nid": "0xC757C2AA",
+  "stub": "0x005D05A8",
+  "name": "cellVdecStartSeq"
+ },
+ {
+  "lib": "libvdec",
+  "nid": "0xFF6F6EBE",
+  "stub": "0x005D05C8",
+  "name": "cellVdecQueryAttr"
+ },
+ {
+  "lib": "cellAdec",
+  "nid": "0x1529E506",
+  "stub": "0x005D05E8",
+  "name": "cellAdecDecodeAu"
+ },
+ {
+  "lib": "cellAdec",
+  "nid": "0x487B613E",
+  "stub": "0x005D0608",
+  "name": "cellAdecStartSeq"
+ },
+ {
+  "lib": "cellAdec",
+  "nid": "0x7E4A4A49",
+  "stub": "0x005D0628",
+  "name": "cellAdecQueryAttr"
+ },
+ {
+  "lib": "cellAdec",
+  "nid": "0x847D2380",
+  "stub": "0x005D0648",
+  "name": "cellAdecClose"
+ },
+ {
+  "lib": "cellAdec",
+  "nid": "0x97FF2AF1",
+  "stub": "0x005D0668",
+  "name": "cellAdecGetPcm"
+ },
+ {
+  "lib": "cellAdec",
+  "nid": "0xBD75F78B",
+  "stub": "0x005D0688",
+  "name": "cellAdecGetPcmItem"
+ },
+ {
+  "lib": "cellAdec",
+  "nid": "0xD00A6988",
+  "stub": "0x005D06A8",
+  "name": "cellAdecOpen"
+ },
+ {
+  "lib": "cellDmux",
+  "nid": "0x02170D1A",
+  "stub": "0x005D06C8"
+ },
+ {
+  "lib": "cellDmux",
+  "nid": "0x04E7499F",
+  "stub": "0x005D06E8",
+  "name": "cellDmuxSetStream"
+ },
+ {
+  "lib": "cellDmux",
+  "nid": "0x05371C8D",
+  "stub": "0x005D0708",
+  "name": "cellDmuxDisableEs"
+ },
+ {
+  "lib": "cellDmux",
+  "nid": "0x24EA6474",
+  "stub": "0x005D0728",
+  "name": "cellDmuxReleaseAu"
+ },
+ {
+  "lib": "cellDmux",
+  "nid": "0x42C716B5",
+  "stub": "0x005D0748",
+  "name": "cellDmuxGetAu"
+ },
+ {
+  "lib": "cellDmux",
+  "nid": "0x5D345DE9",
+  "stub": "0x005D0768",
+  "name": "cellDmuxResetStream"
+ },
+ {
+  "lib": "cellDmux",
+  "nid": "0x68492DE9",
+  "stub": "0x005D0788",
+  "name": "cellDmuxOpen"
+ },
+ {
+  "lib": "cellDmux",
+  "nid": "0x7B56DC3F",
+  "stub": "0x005D07A8",
+  "name": "cellDmuxEnableEs"
+ },
+ {
+  "lib": "cellDmux",
+  "nid": "0x8C692521",
+  "stub": "0x005D07C8",
+  "name": "cellDmuxClose"
+ },
+ {
+  "lib": "cellDmux",
+  "nid": "0xA2D4189B",
+  "stub": "0x005D07E8"
+ },
+ {
+  "lib": "cellPamf",
+  "nid": "0x01067E22",
+  "stub": "0x005D0808",
+  "name": "cellPamfStreamTypeToEsFilterId"
+ },
+ {
+  "lib": "cellPamf",
+  "nid": "0x28B4E2C1",
+  "stub": "0x005D0828"
+ },
+ {
+  "lib": "cellPamf",
+  "nid": "0x44F5C9E3",
+  "stub": "0x005D0848"
+ },
+ {
+  "lib": "cellPamf",
+  "nid": "0x67FD273B",
+  "stub": "0x005D0868",
+  "name": "cellPamfReaderGetStreamInfo"
+ },
+ {
+  "lib": "cellPamf",
+  "nid": "0x9AB20793",
+  "stub": "0x005D0888"
+ },
+ {
+  "lib": "cellPamf",
+  "nid": "0xB8436EE5",
+  "stub": "0x005D08A8",
+  "name": "cellPamfReaderInitialize"
+ },
+ {
+  "lib": "cellPamf",
+  "nid": "0xCA8181C1",
+  "stub": "0x005D08C8"
+ },
+ {
+  "lib": "cellPamf",
+  "nid": "0xD0230671",
+  "stub": "0x005D08E8",
+  "name": "cellPamfReaderGetNumberOfSpecificStreams"
+ },
+ {
+  "lib": "sysPrxForUser",
+  "nid": "0x1573DC3F",
+  "stub": "0x005D0988",
+  "name": "sys_lwmutex_lock"
+ },
+ {
+  "lib": "sysPrxForUser",
+  "nid": "0x1BC200F4",
+  "stub": "0x005D09A8",
+  "name": "sys_lwmutex_unlock"
+ },
+ {
+  "lib": "sysPrxForUser",
+  "nid": "0x24A1EA07",
+  "stub": "0x005D09C8",
+  "name": "sys_ppu_thread_create"
+ },
+ {
+  "lib": "sysPrxForUser",
+  "nid": "0x2F85C0EF",
+  "stub": "0x005D09E8",
+  "name": "sys_lwmutex_create"
+ },
+ {
+  "lib": "sysPrxForUser",
+  "nid": "0x350D454E",
+  "stub": "0x005D0A08",
+  "name": "sys_ppu_thread_get_id"
+ },
+ {
+  "lib": "sysPrxForUser",
+  "nid": "0x409AD939",
+  "stub": "0x005D0A28",
+  "name": "sys_mmapper_free_memory"
+ },
+ {
+  "lib": "sysPrxForUser",
+  "nid": "0x4643BA6E",
+  "stub": "0x005D0A48",
+  "name": "sys_mmapper_unmap_memory"
+ },
+ {
+  "lib": "sysPrxForUser",
+  "nid": "0x744680A2",
+  "stub": "0x005D0A68",
+  "name": "sys_initialize_tls"
+ },
+ {
+  "lib": "sysPrxForUser",
+  "nid": "0x8461E528",
+  "stub": "0x005D0A88",
+  "name": "sys_time_get_system_time"
+ },
+ {
+  "lib": "sysPrxForUser",
+  "nid": "0xA2C7BA64",
+  "stub": "0x005D0AA8",
+  "name": "sys_prx_exitspawn_with_level"
+ },
+ {
+  "lib": "sysPrxForUser",
+  "nid": "0xAFF080A4",
+  "stub": "0x005D0AC8",
+  "name": "sys_ppu_thread_exit"
+ },
+ {
+  "lib": "sysPrxForUser",
+  "nid": "0xB257540B",
+  "stub": "0x005D0AE8",
+  "name": "sys_mmapper_allocate_memory"
+ },
+ {
+  "lib": "sysPrxForUser",
+  "nid": "0xC3476D0C",
+  "stub": "0x005D0B08",
+  "name": "sys_lwmutex_destroy"
+ },
+ {
+  "lib": "sysPrxForUser",
+  "nid": "0xDC578057",
+  "stub": "0x005D0B28",
+  "name": "sys_mmapper_map_memory"
+ },
+ {
+  "lib": "sysPrxForUser",
+  "nid": "0xE0DA8EFD",
+  "stub": "0x005D0B48",
+  "name": "sys_spu_image_close"
+ },
+ {
+  "lib": "sysPrxForUser",
+  "nid": "0xE6F2C1E7",
+  "stub": "0x005D0B68",
+  "name": "sys_process_exit"
+ },
+ {
+  "lib": "sysPrxForUser",
+  "nid": "0xEBE5F72F",
+  "stub": "0x005D0B88",
+  "name": "sys_spu_image_import"
+ }
+]

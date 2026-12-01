@@ -1,0 +1,43 @@
+=== BCJS30010 EBOOT.ELF ANALYSIS ===
+{
+  "entry_opd": "0x693bf8",
+  "entry_code": "0x1022c",
+  "entry_toc": "0x6be8a8",
+  "module_toc": "0x6be8a8",
+  "opd_base": "0x693be8",
+  "opd_size": "0x22cc0",
+  "opd_count": 17816,
+  "function_count": 17816,
+  "e_type": 2,
+  "load_segments": 4
+}
+Total imports: 196, unnamed: 10
+--- Unnamed NIDs ---
+  {'lib': 'sys_net', 'nid': '0x3F09E20A', 'stub': '0x005CFD28'}
+  {'lib': 'cellSpurs', 'nid': '0x17001000', 'stub': '0x005D0088'}
+  {'lib': 'cellRtc', 'nid': '0x1324948A', 'stub': '0x005D03A8'}
+  {'lib': 'cellRtc', 'nid': '0xA07C3D2F', 'stub': '0x005D0448'}
+  {'lib': 'cellDmux', 'nid': '0x02170D1A', 'stub': '0x005D06C8'}
+  {'lib': 'cellDmux', 'nid': '0xA2D4189B', 'stub': '0x005D07E8'}
+  {'lib': 'cellPamf', 'nid': '0x28B4E2C1', 'stub': '0x005D0828'}
+  {'lib': 'cellPamf', 'nid': '0x44F5C9E3', 'stub': '0x005D0848'}
+  {'lib': 'cellPamf', 'nid': '0x9AB20793', 'stub': '0x005D0888'}
+  {'lib': 'cellPamf', 'nid': '0xCA8181C1', 'stub': '0x005D08C8'}
+--- Imports by Library ---
+[cellSysutil] (34): cellSysutilUnregisterCallback, cellVideoOutConfigure, cellSysutilCheckCallback, cellSaveDataListLoad2, cellSysCacheMount, cellVideoOutGetDeviceInfo, cellSaveDataListAutoLoad, cellSaveDataFixedLoad2, cellSaveDataFixedSave2, cellSaveDataListSave2, cellMsgDialogOpenErrorCode, cellSysutilGetSystemParamInt, cellAudioOutConfigure, cellSaveDataListAutoSave, cellMsgDialogAbort, cellVideoOutGetNumberOfDevice, cellMsgDialogOpen2, cellAudioOutGetDeviceInfo, cellMsgDialogProgressBarReset, cellVideoOutGetState, cellSaveDataAutoSave2, cellMsgDialogProgressBarInc, cellMsgDialogProgressBarSetMsg, cellSysutilRegisterCallback, cellVideoOutGetResolutionAvailability, cellAudioOutGetSoundAvailability, cellGameDataCheckCreate2, cellAudioOutSetCopyControl, cellDiscGameRegisterDiscChangeCallback, cellVideoOutGetResolution, cellSaveDataDelete2, cellDiscGameUnregisterDiscChangeCallback, cellMsgDialogOpen, cellSaveDataAutoLoad2
+[cellSpurs] (27): 0x17001000, cellSpursCreateJobChainWithAttribute, _cellSpursJobChainAttributeInitialize, cellSpursEventFlagWait, cellSpursEventFlagClear, cellSpursDetachLv2EventQueue, cellSpursCreateTaskset, cellSpursTraceInitialize, _cellSpursEventFlagInitialize, cellSpursCreateJobChain, cellSpursJobGuardInitialize, cellSpursShutdownJobChain, cellSpursTraceFinalize, cellSpursEventFlagAttachLv2EventQueue, cellSpursJoinJobChain, cellSpursInitialize, cellSpursAttachLv2EventQueue, cellSpursCreateTask, cellSpursKickJobChain, cellSpursFinalize, cellSpursTraceStart, cellSpursJobGuardNotify, cellSpursTraceStop, cellSpursRunJobChain, cellSpursEventFlagSet, cellSpursJoinTaskset, cellSpursShutdownTaskset
+[cellGcmSys] (21): cellGcmGetTiledPitchSize, cellGcmSetQueueHandler, cellGcmAddressToOffset, cellGcmSetFlipMode, cellGcmSetDebugOutputLevel, cellGcmGetTimeStamp, cellGcmSetWaitFlip, cellGcmGetReport, cellGcmSetFlipHandler, cellGcmSetDisplayBuffer, cellGcmGetControlRegister, cellGcmSetVBlankHandler, cellGcmSetInvalidateTile, cellGcmSetGraphicsHandler, cellGcmSetTile, cellGcmSetZcull, cellGcmSetFlip, cellGcmGetConfiguration, cellGcmGetLabelAddress, _cellGcmInitBody, _cellGcmFunc15
+[sysPrxForUser] (17): sys_lwmutex_lock, sys_lwmutex_unlock, sys_ppu_thread_create, sys_lwmutex_create, sys_ppu_thread_get_id, sys_mmapper_free_memory, sys_mmapper_unmap_memory, sys_initialize_tls, sys_time_get_system_time, sys_prx_exitspawn_with_level, sys_ppu_thread_exit, sys_mmapper_allocate_memory, sys_lwmutex_destroy, sys_mmapper_map_memory, sys_spu_image_close, sys_process_exit, sys_spu_image_import
+[sys_net] (14): sys_net_initialize_network_ex, listen, 0x3F09E20A, connect, socketclose, setsockopt, socket, bind, sys_net_show_ifconfig, sys_net_finalize_network, accept, inet_addr, send, recv
+[sys_fs] (13): cellFsRmdir, cellFsClose, cellFsOpendir, cellFsRead, cellFsReaddir, cellFsOpen, cellFsStat, cellFsUnlink, cellFsLseek, cellFsMkdir, cellFsWrite, cellFsRename, cellFsClosedir
+[sys_io] (12): cellPadInfoPressMode, cellPadInit, cellMouseGetData, cellPadGetInfo, cellPadEnd, cellMouseGetInfo, cellPadInfoSensorMode, cellPadGetData, cellPadSetSensorMode, cellMouseInit, cellMouseEnd, cellPadSetPressMode
+[cellDmux] (10): 0x02170D1A, cellDmuxSetStream, cellDmuxDisableEs, cellDmuxReleaseAu, cellDmuxGetAu, cellDmuxResetStream, cellDmuxOpen, cellDmuxEnableEs, cellDmuxClose, 0xA2D4189B
+[cellAudio] (8): cellAudioInit, cellAudioSetNotifyEventQueue, cellAudioPortClose, cellAudioPortStop, cellAudioGetPortConfig, cellAudioPortStart, cellAudioQuit, cellAudioPortOpen
+[cellPamf] (8): cellPamfStreamTypeToEsFilterId, 0x28B4E2C1, 0x44F5C9E3, cellPamfReaderGetStreamInfo, 0x9AB20793, cellPamfReaderInitialize, 0xCA8181C1, cellPamfReaderGetNumberOfSpecificStreams
+[cellRtc] (7): 0x1324948A, cellRtcGetCurrentClockLocalTime, cellRtcGetCurrentClock, cellRtcFormatRfc2822, cellRtcGetCurrentTick, 0xA07C3D2F, cellRtcFormatRfc3339
+[libvdec] (7): cellVdecClose, cellVdecGetPicItem, cellVdecDecodeAu, cellVdecGetPicture, cellVdecOpen, cellVdecStartSeq, cellVdecQueryAttr
+[cellAdec] (7): cellAdecDecodeAu, cellAdecStartSeq, cellAdecQueryAttr, cellAdecClose, cellAdecGetPcm, cellAdecGetPcmItem, cellAdecOpen
+[cellSync] (4): cellSyncMutexLock, cellSyncMutexUnlock, cellSyncMutexInitialize, cellSyncMutexTryLock
+[cellSysmodule] (4): cellSysmoduleUnloadModule, cellSysmoduleLoadModule, cellSysmoduleInitialize, cellSysmoduleFinalize
+[cellNetCtl] (3): cellNetCtlTerm, cellNetCtlGetState, cellNetCtlInit
+--- Embedded ELF signatures in EBOOT.ELF: [] ---
