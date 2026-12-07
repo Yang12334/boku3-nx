@@ -291,4 +291,23 @@ int boku3_nx_page_readable(const void* addr, size_t len)
     return 1;
 }
 
+uint64_t ps3_nx_core_mask(void)
+{
+    static uint64_t s_mask = 0;
+    static int s_init = 0;
+    if (!__atomic_load_n(&s_init, __ATOMIC_ACQUIRE)) {
+        u64 m = 0;
+        Result rc = svcGetInfo(&m, InfoType_CoreMask, CUR_PROCESS_HANDLE, 0);
+        uint64_t val = R_SUCCEEDED(rc) ? (uint64_t)m : 0x7ULL;
+        __atomic_store_n(&s_mask, val, __ATOMIC_RELAXED);
+        __atomic_store_n(&s_init, 1, __ATOMIC_RELEASE);
+    }
+    return __atomic_load_n(&s_mask, __ATOMIC_RELAXED);
+}
+
+int ps3_nx_has_core3(void)
+{
+    return (ps3_nx_core_mask() & (1ULL << 3)) ? 1 : 0;
+}
+
 #endif /* __SWITCH__ */

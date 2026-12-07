@@ -189,7 +189,7 @@ add_custom_command(
     COMMAND "${CMAKE_COMMAND}" -E rm -rf "${_ROMFS_STAGE_DIR}"
     COMMAND "${CMAKE_COMMAND}" -E make_directory "${_ROMFS_STAGE_DIR}/shader_cache"
     COMMAND "${CMAKE_COMMAND}" -E copy_directory "${_SHADER_CACHE_SRC}" "${_ROMFS_STAGE_DIR}/shader_cache"
-    COMMAND "${_NACPTOOL}" --create "Boku no Natsuyasumi 3" "boku3-nx" "1.0.3" "${_NACP_FILE}"
+    COMMAND "${_NACPTOOL}" --create "Boku no Natsuyasumi 3" "boku3-nx" "1.0.4" "${_NACP_FILE}"
     COMMAND "${Python3_EXECUTABLE}" "${_NACP_PATCH_SCRIPT}" "${_NACP_FILE}"
     COMMAND "${_ELF2NRO}" "$<TARGET_FILE:boku3_nx>" "${_NRO_FILE}" "--icon=${_ICON_FILE}" "--nacp=${_NACP_FILE}" "--romfsdir=romfs_stage"
     WORKING_DIRECTORY "${CMAKE_BINARY_DIR}"

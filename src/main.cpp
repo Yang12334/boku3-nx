@@ -30,6 +30,8 @@ int      ppu_run(uint32_t entry_opd, uint32_t stack_top);
 void     ps3_load_prx_modules(void);
 void     ps3_register_game_stubs(void);
 void     boku3_set_crash_log_dir(const char* dir);
+uint64_t ps3_nx_core_mask(void);
+int      ps3_nx_has_core3(void);
 void     boku3_spu_register_all(void);
 unsigned spu_workload_count(void);
 int      boku3_spu_fast_job_dispatch(int image_id, uint32_t job_ea, uint32_t job_desc_size);
@@ -365,6 +367,9 @@ int main(int argc, char* argv[])
             (int)at,
             at == AppletType_Application ? "Application (Full RAM)" : "Applet (Low RAM)",
             sock_ok ? 1 : 0, romfs_ok ? 1 : 0);
+    fprintf(stderr, "[boku3-nx] CoreMask=0x%llx (Core 3 %s)\n",
+            (unsigned long long)ps3_nx_core_mask(),
+            ps3_nx_has_core3() ? "ENABLED" : "unavailable, 3-core mode");
 
     if (vm_init() != 0 || !vm_base) {
         show_fatal_error_and_wait("vm_init() failed",
@@ -442,6 +447,7 @@ int main(int argc, char* argv[])
     fprintf(stderr, "[boku3-nx] HLE & syscalls registered\n");
 
     nx_sysutil_ui_init();
+    rsx_deko3d_backend_set_config_dir(s_app_dir);
 
     s_frame_clock_run.store(true, std::memory_order_release);
     s_frame_clock_ready.store(false, std::memory_order_release);

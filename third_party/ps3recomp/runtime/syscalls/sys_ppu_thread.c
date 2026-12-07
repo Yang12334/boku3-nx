@@ -225,6 +225,7 @@ static DWORD WINAPI ppu_host_thread_proc(LPVOID param)
 #if defined(__SWITCH__)
 extern uint32_t svcSetThreadPriority(uint32_t handle, uint32_t priority);
 extern uint32_t svcSetThreadCoreMask(uint32_t handle, int32_t preferred_core, uint32_t affinity_mask);
+extern int ps3_nx_has_core3(void) __attribute__((weak));
 
 static uint32_t map_ps3_prio_to_switch(int32_t prio)
 {
@@ -242,7 +243,11 @@ static void* ppu_host_thread_proc(void* param)
     ps3_thread_name("ppu %s", info->name);
 #if defined(__SWITCH__)
     svcSetThreadPriority(0xFFFF8000u, map_ps3_prio_to_switch(info->priority));
-    svcSetThreadCoreMask(0xFFFF8000u, (info->priority < 256) ? 2 : (int32_t)(1u + (info->ctx.thread_id & 1u)), 0x6u);
+    if (ps3_nx_has_core3 && ps3_nx_has_core3()) {
+        svcSetThreadCoreMask(0xFFFF8000u, (info->priority < 256) ? 2 : 3, 0xCu);
+    } else {
+        svcSetThreadCoreMask(0xFFFF8000u, (info->priority < 256) ? 2 : (int32_t)(1u + (info->ctx.thread_id & 1u)), 0x6u);
+    }
 #endif
 
 #ifdef _WIN32

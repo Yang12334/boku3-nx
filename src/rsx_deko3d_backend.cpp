@@ -15,6 +15,7 @@
 #undef s128
 
 #include <algorithm>
+#include <atomic>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -246,7 +247,10 @@ struct DkBackendState {
     float       fps_value = 0.0f;
     char        fps_text[16]{};
     uint32_t    fps_rgba[kFpsHudW * kFpsHudH]{};
-    bool        fps_dirty = true;
+    std::atomic<bool> fps_dirty{true};
+    std::atomic<bool> fps_enabled{true};
+    char        cfg_path[384]{};
+    std::mutex  cfg_mu;
 
     /* System Dialog / Save UI overlay (960x540 scaled onto 1280x720) */
     DkMemBlock  ui_mem = nullptr;
@@ -3136,6 +3140,7 @@ void rasterize_fps_hud(const char* text, uint32_t fg_abgr)
 
 void update_and_draw_fps_hud_locked(const DkImageView* sv)
 {
+    if (!g_dk.fps_enabled.load(std::memory_order_relaxed)) return;
     if (!g_dk.fps_ready || !g_dk.blit_ready || !g_dk.fps_mem || !sv) return;
 
     const uint64_t now_ns = armTicksToNs(armGetSystemTick());
@@ -3159,13 +3164,13 @@ void update_and_draw_fps_hud_locked(const DkImageView* sv)
 
     char next_text[16];
     snprintf(next_text, sizeof(next_text), "%.1f FPS", g_dk.fps_value);
-    if (strcmp(next_text, g_dk.fps_text) != 0 || g_dk.fps_dirty) {
+    if (strcmp(next_text, g_dk.fps_text) != 0 || g_dk.fps_dirty.load(std::memory_order_relaxed)) {
         snprintf(g_dk.fps_text, sizeof(g_dk.fps_text), "%s", next_text);
         const uint32_t fg = (g_dk.fps_value >= 28.0f) ? 0xFF80FF60u
                           : (g_dk.fps_value >= 15.0f) ? 0xFF40D0FFu
                                                       : 0xFF6060FFu;
         rasterize_fps_hud(g_dk.fps_text, fg);
-        g_dk.fps_dirty = false;
+        g_dk.fps_dirty.store(false, std::memory_order_relaxed);
 
         void* ucpu = nullptr;
         DkGpuAddr ugpu = 0;
@@ -4490,4 +4495,60 @@ extern "C" void rsx_deko3d_backend_shutdown(void)
     g_dk.next_smp_desc = 1;
     g_dk.inited = false;
     rsx_dksh_compiler_shutdown();
+}
+
+static void save_fps_hud_cfg_locked(void)
+{
+    if (!g_dk.cfg_path[0]) return;
+    FILE* f = fopen(g_dk.cfg_path, "w");
+    if (!f) return;
+    fprintf(f, "show_fps=%d\n", g_dk.fps_enabled.load(std::memory_order_relaxed) ? 1 : 0);
+    fclose(f);
+}
+
+extern "C" void rsx_deko3d_backend_set_config_dir(const char* dir)
+{
+    if (!dir || !*dir) return;
+    std::lock_guard<std::mutex> lk(g_dk.cfg_mu);
+    snprintf(g_dk.cfg_path, sizeof(g_dk.cfg_path), "%s/boku3_nx.cfg", dir);
+    FILE* f = fopen(g_dk.cfg_path, "r");
+    if (f) {
+        char line[128];
+        while (fgets(line, sizeof(line), f)) {
+            int val = 0;
+            if (sscanf(line, "show_fps=%d", &val) == 1) {
+                const bool en = (val != 0);
+                g_dk.fps_enabled.store(en, std::memory_order_relaxed);
+                if (en) g_dk.fps_dirty.store(true, std::memory_order_relaxed);
+            }
+        }
+        fclose(f);
+        fprintf(stderr, "[boku3-nx] Loaded %s (show_fps=%d)\n",
+                g_dk.cfg_path, g_dk.fps_enabled.load(std::memory_order_relaxed) ? 1 : 0);
+    }
+}
+
+extern "C" void rsx_deko3d_backend_set_fps_hud(int enabled)
+{
+    const bool en = (enabled != 0);
+    std::lock_guard<std::mutex> lk(g_dk.cfg_mu);
+    g_dk.fps_enabled.store(en, std::memory_order_relaxed);
+    if (en) g_dk.fps_dirty.store(true, std::memory_order_relaxed);
+    save_fps_hud_cfg_locked();
+    fprintf(stderr, "[boku3-nx] FPS HUD: %s\n", en ? "ON" : "OFF");
+}
+
+extern "C" int rsx_deko3d_backend_get_fps_hud(void)
+{
+    return g_dk.fps_enabled.load(std::memory_order_relaxed) ? 1 : 0;
+}
+
+extern "C" void rsx_deko3d_backend_toggle_fps_hud(void)
+{
+    std::lock_guard<std::mutex> lk(g_dk.cfg_mu);
+    const bool en = !g_dk.fps_enabled.load(std::memory_order_relaxed);
+    g_dk.fps_enabled.store(en, std::memory_order_relaxed);
+    if (en) g_dk.fps_dirty.store(true, std::memory_order_relaxed);
+    save_fps_hud_cfg_locked();
+    fprintf(stderr, "[boku3-nx] FPS HUD: %s\n", en ? "ON" : "OFF");
 }

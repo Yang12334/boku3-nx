@@ -840,6 +840,7 @@ static void pad_shutdown_backend(void)
 }
 
 extern int nx_sysutil_ui_suppress_game_input(void) __attribute__((weak));
+extern void rsx_deko3d_backend_toggle_fps_hud(void) __attribute__((weak));
 
 u64 ps3_nx_pad_poll_raw_buttons(void)
 {
@@ -883,6 +884,21 @@ static void pad_poll_switch(void)
             continue;
         }
         u64 k = padGetButtons(&s_nx_pads[i]);
+        if (i == 0) {
+            static int s_fps_combo_held = 0;
+            const int fps_combo =
+                ((k & (HidNpadButton_StickL | HidNpadButton_StickR)) ==
+                 (HidNpadButton_StickL | HidNpadButton_StickR));
+            if (fps_combo && !s_fps_combo_held) {
+                if (rsx_deko3d_backend_toggle_fps_hud) {
+                    rsx_deko3d_backend_toggle_fps_hud();
+                }
+            }
+            s_fps_combo_held = fps_combo;
+            if (fps_combo) {
+                k &= ~(HidNpadButton_StickL | HidNpadButton_StickR);
+            }
+        }
         u16 btns = 0;
         if (k & HidNpadButton_Minus)  btns |= CELL_PAD_CTRL_SELECT;
         if (k & HidNpadButton_StickL) btns |= CELL_PAD_CTRL_L3;

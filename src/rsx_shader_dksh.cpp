@@ -13,6 +13,8 @@
 #include <spirv_glsl.hpp>
 #include "uam_api.h"
 
+extern "C" int ps3_nx_has_core3(void);
+
 #include <sys/stat.h>
 
 #include <condition_variable>
@@ -404,7 +406,8 @@ extern "C" int rsx_dksh_compiler_init(void)
     mkdir(kCacheDir, 0755);
     mkdir(kFailDir, 0755);
     g_uam.stop = false;
-    Result rc = threadCreate(&g_uam.thread, uam_thread_entry, nullptr, nullptr, kUamStackSize, kUamPrio, 1);
+    const int uam_core = ps3_nx_has_core3() ? 3 : 1;
+    Result rc = threadCreate(&g_uam.thread, uam_thread_entry, nullptr, nullptr, kUamStackSize, kUamPrio, uam_core);
     if (R_FAILED(rc)) {
         fprintf(stderr, "[rsx-dksh] threadCreate(uam, 8 MiB) failed: 0x%x\n", rc);
         return -1;
@@ -416,7 +419,7 @@ extern "C" int rsx_dksh_compiler_init(void)
         return -1;
     }
     g_uam.started = true;
-    fprintf(stderr, "[rsx-dksh] shader compiler worker started (8 MiB stack)\n");
+    fprintf(stderr, "[rsx-dksh] shader compiler worker started (8 MiB stack, core=%d)\n", uam_core);
     return 0;
 }
 

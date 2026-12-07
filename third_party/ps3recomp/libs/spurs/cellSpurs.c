@@ -46,6 +46,7 @@ uint32_t g_ydkj_real_spurs_ea   = 0;   /* real CellSpurs instance EA (for the ta
 #if defined(__SWITCH__)
 extern uint32_t svcSetThreadPriority(uint32_t handle, uint32_t priority);
 extern uint32_t svcSetThreadCoreMask(uint32_t handle, int32_t preferred_core, uint32_t affinity_mask);
+extern int ps3_nx_has_core3(void) __attribute__((weak));
 #endif
 #include "ps3emu/thread_name.h"
 
@@ -2180,7 +2181,11 @@ static DWORD WINAPI spurs_pm_worker(LPVOID p)
     ps3_thread_name("spurs pm");
 #if defined(__SWITCH__)
     svcSetThreadPriority(0xFFFF8000u, 0x2Cu);
-    svcSetThreadCoreMask(0xFFFF8000u, 2, 0x5u);
+    if (ps3_nx_has_core3 && ps3_nx_has_core3()) {
+        svcSetThreadCoreMask(0xFFFF8000u, 3, 0xDu);
+    } else {
+        svcSetThreadCoreMask(0xFFFF8000u, 2, 0x5u);
+    }
 #endif
     struct SpursInst* si = slot->instance;
 #ifdef _WIN32
@@ -2224,7 +2229,11 @@ static DWORD WINAPI spurs_kernel_thread(LPVOID p)
     ps3_thread_name("spurs kernel");
 #if defined(__SWITCH__)
     svcSetThreadPriority(0xFFFF8000u, 0x2Cu);
-    svcSetThreadCoreMask(0xFFFF8000u, 2, 0x5u);
+    if (ps3_nx_has_core3 && ps3_nx_has_core3()) {
+        svcSetThreadCoreMask(0xFFFF8000u, 3, 0xDu);
+    } else {
+        svcSetThreadCoreMask(0xFFFF8000u, 2, 0x5u);
+    }
 #endif
     t_spurs_scheduler_write = 1;   /* every write this thread makes is bookkeeping */
     int disabled = getenv("PS3_NO_SPURS_PM") != NULL;
@@ -3426,13 +3435,14 @@ static void jc_stop(int slot, u32 pc, u32 ret_pc, int halted, u64 cmd)
  * had already read its END (see jc_thread), the list never ran, and the
  * render thread waited for those jobs' results forever. */
 #if defined(__SWITCH__)
-/* Persistent 2-helper worker pool for parallel JOBLIST dispatch across Switch's 3 cores. */
-#define SPURS_JL_HELPERS 2
+/* Persistent helper worker pool for parallel JOBLIST dispatch across Switch cores (2 helpers on 3-core, 3 helpers when Core 3 is granted). */
+#define SPURS_JL_HELPERS 3
 static struct {
     SRWLOCK            lock;
     CONDITION_VARIABLE work_cv;
     CONDITION_VARIABLE done_cv;
     int                started;
+    int                num_workers;
     volatile long      busy;
     u32                list_ea;
     u32                stride;
@@ -3443,7 +3453,7 @@ static struct {
     volatile long      active_workers;
     volatile long      any_user_evt;
     u64                gen;
-} s_jl_pool = { SRWLOCK_INIT, CONDITION_VARIABLE_INIT, CONDITION_VARIABLE_INIT, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+} s_jl_pool = { SRWLOCK_INIT, CONDITION_VARIABLE_INIT, CONDITION_VARIABLE_INIT, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 
 static u32 jl_spu_for(int slot, u32 worker_idx)
 {
@@ -3463,11 +3473,14 @@ static DWORD WINAPI jl_worker_thread(LPVOID p)
 {
     int worker_id = (int)(intptr_t)p;
     ps3_thread_name("spurs jl %d", worker_id);
-    /* Keep SPURS jl workers at priority 0x2Bu (below Main PPU 0x2Au, frame_clock 0x26u,
-     * and audio 0x20u/0x28u) with mask 0x7u so Core 0 absorbs SPURS jobs while
-     * Main PPU is blocked on semaphore waits, without preempting Main PPU when busy. */
+    /* Keep SPURS jl workers at priority 0x2Cu (below Main PPU 0x2Au, frame_clock 0x26u,
+     * and audio 0x20u/0x28u); offload to Core 3 (mask 0xDu) when Core 3 is granted. */
     svcSetThreadPriority(0xFFFF8000u, 0x2Cu);
-    svcSetThreadCoreMask(0xFFFF8000u, 2, 0x5u);
+    if (ps3_nx_has_core3 && ps3_nx_has_core3()) {
+        svcSetThreadCoreMask(0xFFFF8000u, (worker_id == 1) ? 2 : 3, 0xDu);
+    } else {
+        svcSetThreadCoreMask(0xFFFF8000u, 2, 0x5u);
+    }
 
     u64 seen_gen = 0;
     for (;;) {
@@ -3513,10 +3526,16 @@ static void jl_pool_ensure_started(void)
     if (s_jl_pool.started) return;
     AcquireSRWLockExclusive(&s_jl_pool.lock);
     if (!s_jl_pool.started) {
-        for (int w = 0; w < SPURS_JL_HELPERS; w++) {
+        const int n_helpers = (ps3_nx_has_core3 && ps3_nx_has_core3()) ? SPURS_JL_HELPERS : 2;
+        int created = 0;
+        for (int w = 0; w < n_helpers; w++) {
             HANDLE th = CreateThread(NULL, 1u << 20, jl_worker_thread, (LPVOID)(intptr_t)w, 0, NULL);
-            if (th) CloseHandle(th);
+            if (th) {
+                CloseHandle(th);
+                created++;
+            }
         }
+        s_jl_pool.num_workers = created;
         s_jl_pool.started = 1;
     }
     ReleaseSRWLockExclusive(&s_jl_pool.lock);
@@ -3652,7 +3671,7 @@ static void jc_execute(int slot)
                         s_jl_pool.base_jobs    = jobs;
                         s_jl_pool.next_k       = 0;
                         s_jl_pool.any_user_evt = 0;
-                        s_jl_pool.active_workers = SPURS_JL_HELPERS;
+                        s_jl_pool.active_workers = s_jl_pool.num_workers;
                         s_jl_pool.gen++;
                         WakeAllConditionVariable(&s_jl_pool.work_cv);
                         ReleaseSRWLockExclusive(&s_jl_pool.lock);
@@ -3736,10 +3755,16 @@ static DWORD WINAPI jc_thread(LPVOID p)
     int slot = (int)(intptr_t)p;
     ps3_thread_name("spurs jc %d", slot);
 #if defined(__SWITCH__)
-    /* Pin all SPURS job chains onto Core 2 (below Main PPU 0x2A, frame_clock 0x26,
-     * and audio 0x20/0x22) so Core 0 stays 100% free for Main PPU in dense NPC scenes. */
+    /* Keep SGX audio chain (slot 0) on Core 2 alongside cellAudio, and offload other chains
+     * to Core 3 (allowed Core 0|2|3, keeping Core 1 free for RSX/Deko3D) when Core 3 is available. */
     svcSetThreadPriority(0xFFFF8000u, (slot == 0) ? 0x28u : 0x2Cu);
-    svcSetThreadCoreMask(0xFFFF8000u, 2, (slot == 0) ? 0x4u : 0x5u);
+    if (slot == 0) {
+        svcSetThreadCoreMask(0xFFFF8000u, 2, 0x4u);
+    } else if (ps3_nx_has_core3 && ps3_nx_has_core3()) {
+        svcSetThreadCoreMask(0xFFFF8000u, 3, 0xDu);
+    } else {
+        svcSetThreadCoreMask(0xFFFF8000u, 2, 0x5u);
+    }
 #endif
     static int s_jc_delay_ms = -1;
     if (s_jc_delay_ms < 0) {
